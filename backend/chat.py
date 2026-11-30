@@ -67,21 +67,22 @@ LANGUAGE_REMINDER = (
 )
 OUT_OF_SCOPE_AR = "أنا مساعد مخصص لـ Withaq CRM والمبيعات وخدمة العملاء فقط."
 OUT_OF_SCOPE_EN = "I can only help with Withaq CRM, sales, and customer service."
-# Worked examples sent before the real conversation: small models copy examples far more
-# reliably than they follow written rules, especially for refusing off-topic questions.
+# Worked examples help the small local model follow the rules without over-weighting refusals.
 EXAMPLE_TURNS = [
     {"role": "user", "content": "من هو مؤسس السعودية؟"},
     {"role": "assistant", "content": OUT_OF_SCOPE_AR},
-    {"role": "user", "content": "كيف أضيف صفقة جديدة؟"},
-    {
-        "role": "assistant",
-        "content": "اضغط «إضافة صفقة»، وأدخل اسم الصفقة، واختر جهة الاتصال، والقيمة، والعملة، والمرحلة، "
-        "ثم اضغط «حفظ الصفقة».",
-    },
     {"role": "user", "content": "Who won the match yesterday?"},
     {"role": "assistant", "content": OUT_OF_SCOPE_EN},
-    {"role": "user", "content": "وش أفضل مطعم في الرياض؟"},
-    {"role": "assistant", "content": OUT_OF_SCOPE_AR},
+    {"role": "user", "content": "كيف أضيف جهة اتصال جديدة؟"},
+    {
+        "role": "assistant",
+        "content": "اضغط «إضافة جهة اتصال»، وأدخل الاسم الأول والأخير، ثم اضغط «حفظ».",
+    },
+    {"role": "user", "content": "اكتب لي رسالة متابعة لعميل لم يرد على عرض السعر."},
+    {
+        "role": "assistant",
+        "content": "مرحبًا، أتابع معك بخصوص عرض السعر. هل لديك أي أسئلة أو ملاحظات؟ يسعدني توضيحها.",
+    },
 ]
 # Chinese, Japanese, and Korean characters, including full-width punctuation such as "，" and "。".
 FOREIGN_SCRIPT = re.compile(r"[　-ヿ㐀-䶿一-鿿가-힯＀-￯]")
